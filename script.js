@@ -3,32 +3,41 @@ const menu = document.querySelector('.menu-toggle');
 const navigation = document.querySelector('#navigation');
 
 if (header && menu && navigation) {
+  const servicesMenu = navigation.querySelector('.services-menu');
+  const servicesToggle = servicesMenu.querySelector('summary');
   const compact = window.matchMedia('(max-width: 980px)');
 
   function setMenu(open) {
     menu.setAttribute('aria-expanded', String(open));
     navigation.hidden = compact.matches && !open;
+    if (!open) servicesMenu.open = false;
   }
 
   function syncLayout() {
     const restoreFocus = compact.matches && navigation.contains(document.activeElement);
     const focusNavigation = !compact.matches && document.activeElement === menu;
+    const focusServices = !compact.matches && servicesMenu.open
+      && servicesMenu.contains(document.activeElement);
     menu.hidden = !compact.matches;
     setMenu(false);
 
     if (restoreFocus) menu.focus();
     if (focusNavigation) navigation.querySelector('a').focus();
+    if (focusServices) servicesToggle.focus();
   }
 
   menu.addEventListener('click', () => setMenu(navigation.hidden));
   compact.addEventListener('change', syncLayout);
 
   navigation.addEventListener('click', (event) => {
-    if (!compact.matches || !event.target.closest('a')) return;
-
     const anchor = event.target.closest('a');
-    const destination = document.getElementById(anchor.hash.slice(1));
-    setMenu(false);
+    if (!anchor || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+
+    const destination = anchor.getAttribute('href').startsWith('#')
+      ? document.getElementById(anchor.hash.slice(1))
+      : null;
+    if (compact.matches) setMenu(false);
+    else servicesMenu.open = false;
     if (destination) {
       if (!destination.hasAttribute('tabindex')) destination.tabIndex = -1;
       destination.focus({ preventScroll: true });
@@ -36,20 +45,34 @@ if (header && menu && navigation) {
   });
 
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && compact.matches && !navigation.hidden) {
+    if (event.key !== 'Escape') return;
+    if (servicesMenu.open) {
+      servicesMenu.open = false;
+      servicesToggle.focus();
+    } else if (compact.matches && !navigation.hidden) {
       setMenu(false);
       menu.focus();
     }
   });
 
   document.addEventListener('focusin', (event) => {
+    if (!servicesMenu.contains(event.target)) servicesMenu.open = false;
     if (compact.matches && !navigation.hidden && !header.contains(event.target)) setMenu(false);
+  });
+
+  document.addEventListener('click', (event) => {
+    if (!servicesMenu.contains(event.target)) servicesMenu.open = false;
+    if (compact.matches && !navigation.hidden && !header.contains(event.target)) {
+      const restoreFocus = navigation.contains(document.activeElement);
+      setMenu(false);
+      if (restoreFocus) menu.focus();
+    }
   });
 
   header.classList.add('menu-ready');
   syncLayout();
 
-  const links = [...navigation.querySelectorAll('a:not(.button)')];
+  const links = [...navigation.querySelectorAll('a[href^="#"]:not(.button)')];
   const targets = links.map((link) => document.getElementById(link.hash.slice(1)));
   const backToTop = document.querySelector('.back-to-top');
   let active = links.find((link) => link.hasAttribute('aria-current'));
@@ -65,7 +88,7 @@ if (header && menu && navigation) {
       current = links[index];
     }
 
-    if (current !== active) {
+    if (current && current !== active) {
       active?.removeAttribute('aria-current');
       current.setAttribute('aria-current', 'location');
       active = current;
@@ -79,7 +102,7 @@ if (header && menu && navigation) {
     if (!frame) frame = window.requestAnimationFrame(updateScrollState);
   }
 
-  backToTop.addEventListener('click', () => targets[0].focus({ preventScroll: true }));
+  backToTop.addEventListener('click', () => document.getElementById('accueil').focus({ preventScroll: true }));
   backToTop.addEventListener('blur', scheduleScrollUpdate);
   window.addEventListener('scroll', scheduleScrollUpdate, { passive: true });
   window.addEventListener('resize', scheduleScrollUpdate);
@@ -135,6 +158,12 @@ if (form) {
 
     status.textContent = 'Votre saisie est valide. Aucune demande n’a été envoyée.';
   });
+
+  const sector = new URLSearchParams(window.location.search).get('secteur');
+  const select = form.elements.secteur;
+  if (sector && [...select.options].some((option) => option.value === sector)) {
+    select.value = sector;
+  }
 
   fieldset.disabled = false;
 }

@@ -33,7 +33,16 @@
       <a href="#accueil"><img class="logo" src="assets/logo.svg" width="178" height="39" alt="Ced'Elec33 — Accueil"></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" hidden>Menu <svg class="action-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 6h12M4 10h12M4 14h12"/></svg></button>
       <nav id="navigation" aria-label="Navigation principale">
-        <a href="#accueil" aria-current="location">Accueil</a><a href="#prestations">Nos prestations</a><a href="#a-propos">À propos</a><a href="#realisations">Nos réalisations</a><a href="#contact">Contact</a>
+        <a href="#accueil">Accueil</a><details class="services-menu">
+          <summary>Nos prestations <svg class="action-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg></summary>
+          <ul>
+            <li><a href="#prestations">Vue d’ensemble</a></li>
+            <li><a href="domestique.html">Électricité domestique</a></li>
+            <li><a href="tertiaire.html">Électricité tertiaire</a></li>
+            <li><a href="industrie.html">Électricité industrielle</a></li>
+          </ul>
+        </details>
+        <a href="#a-propos">À propos</a><a href="#realisations">Nos réalisations</a><a href="#contact">Contact</a>
         <a class="button primary" href="#devis">Demander un devis <svg class="action-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8"/></svg></a>
       </nav>
     </div>
@@ -71,6 +80,7 @@
             <div class="service-body">
               <p class="category">Particuliers</p><h3>Domestique</h3>
               <ul><li>Installations électriques complètes en neuf et en rénovation</li><li>Tableaux électriques</li><li>Éclairage intérieur et extérieur</li><li>Chauffage électrique</li></ul>
+              <a class="button service-link" href="domestique.html">Découvrir nos prestations<span class="sr-only"> — Électricité domestique</span> <svg class="action-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8"/></svg></a>
             </div>
           </article>
           <article class="service" id="tertiaire">
@@ -78,6 +88,7 @@
             <div class="service-body">
               <p class="category">Bureaux et commerces</p><h3>Tertiaire</h3>
               <ul><li>Aménagement de locaux professionnels</li><li>Éclairage LED basse consommation</li><li>Câblage réseau</li><li>Sécurité</li></ul>
+              <a class="button service-link" href="tertiaire.html">Découvrir nos prestations<span class="sr-only"> — Électricité tertiaire</span> <svg class="action-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8"/></svg></a>
             </div>
           </article>
           <article class="service" id="industrie">
@@ -85,6 +96,7 @@
             <div class="service-body">
               <p class="category">Sites industriels</p><h3>Industrie</h3>
               <ul><li>Câblage d’armoires industrielles</li><li>Alimentation des machines</li><li>Maintenance préventive et curative</li></ul>
+              <a class="button service-link" href="industrie.html">Découvrir nos prestations<span class="sr-only"> — Électricité industrielle</span> <svg class="action-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8"/></svg></a>
             </div>
           </article>
         </div>
@@ -152,7 +164,7 @@
               <label>Téléphone<input name="telephone" type="tel" autocomplete="tel" required maxlength="30" pattern="\+?[0-9][0-9 .\(\)\-]{5,28}[0-9]" title="Saisissez un numéro avec son indicatif si nécessaire. Exemple : 06 12 34 56 78."></label>
               <label>Adresse e-mail<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
               <label>Commune<input name="commune" autocomplete="address-level2" required maxlength="120"></label>
-              <label class="wide">Secteur d’intervention<select name="secteur" required><option value="">Choisir un secteur</option><option>Domestique — Particuliers</option><option>Tertiaire — Bureaux et commerces</option><option>Industrie</option></select></label>
+              <label class="wide">Secteur d’intervention<select name="secteur" required><option value="">Choisir un secteur</option><option value="domestique">Domestique — Particuliers</option><option value="tertiaire">Tertiaire — Bureaux et commerces</option><option value="industrie">Industrie</option></select></label>
               <label class="wide">Description du projet<textarea name="projet" rows="4" maxlength="3000" required></textarea></label>
             </div>
             <button class="button primary" type="submit">Vérifier ma demande <svg class="action-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8"/></svg></button>
@@ -171,7 +183,7 @@
     <div class="wrap footer-grid">
       <div><a href="#accueil"><img class="logo" src="assets/logo.svg" width="178" height="39" alt="Ced'Elec33 — Accueil"></a><address>63 bis rue Jean Bonnardel<br>33140 Villenave-d’Ornon</address></div>
       <div><h2>Navigation</h2><a href="#accueil">Accueil</a><a href="#a-propos">À propos</a><a href="#realisations">Nos réalisations</a><a href="#contact">Contact</a></div>
-      <div><h2>Prestations</h2><a href="#domestique">Domestique</a><a href="#tertiaire">Tertiaire</a><a href="#industrie">Industrie</a></div>
+      <div><h2>Prestations</h2><a href="domestique.html">Domestique</a><a href="tertiaire.html">Tertiaire</a><a href="industrie.html">Industrie</a></div>
       <div><h2>Informations légales</h2><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Politique de confidentialité</a></div>
     </div>
     <div class="wrap footer-bottom">© Ced'Elec33</div>

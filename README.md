@@ -1,4 +1,4 @@
-# Ced'Elec33 — Site vitrine V1
+# Ced'Elec33 — Site multipage V3
 
 Site statique en français pour une entreprise d’électricité générale à Villenave-d’Ornon. HTML, CSS et JavaScript natif, sans installation ni compilation.
 
@@ -12,9 +12,10 @@ Si Python est installé, vous pouvez également ouvrir un terminal dans ce dossi
 
 ## Modifier le site
 
+- `domestique.html`, `tertiaire.html` et `industrie.html` détaillent les prestations de chaque secteur. Leur navigation et leur pied de page sont écrits dans chaque fichier pour fonctionner sans JavaScript. Répercutez les changements communs dans les quatre pages principales.
 - `index.html` contient les sections, les textes, les liens et les données structurées pour le référencement local.
 - `style.css` contient la palette, la typographie et les règles de mise en page.
-- `script.js` gère le menu et vérifie la saisie du formulaire dans le navigateur.
+- `script.js` gère la navigation, les animations au défilement et la vérification locale du formulaire. Les liens `index.html?secteur=domestique#devis` (ou `tertiaire`, `industrie`) ouvrent le formulaire avec le secteur correspondant.
 - `assets/` contient le logo provisoire, le favicon et les illustrations WebP créées pour cette version. Les illustrations ne documentent pas les chantiers de l’entreprise.
 
 Pour ajouter un chantier, placez une photo autorisée et optimisée dans `assets/`. Dans la section `realisations` d’`index.html`, remplacez une figure provisoire ou ajoutez une figure sur ce modèle. Adaptez les dimensions au fichier et le texte alternatif à la photo.
@@ -32,4 +33,4 @@ Pour ajouter un chantier, placez une photo autorisée et optimisée dans `assets
 - Valider les prestations, les engagements proposés et le logo. Fournir des photographies de chantiers avec autorisation de publication.
 - Confirmer les coordonnées professionnelles et compléter les mentions légales avec les informations de l’entreprise et de son hébergeur.
 - Choisir un service de réception des devis et compléter la politique de confidentialité. La V1 vérifie les champs localement. La politique de sécurité de la page bloque les soumissions HTML. Lors du raccordement, prévoir la validation côté serveur, l’anti-spam et des retours fondés sur la réponse réelle du service. Ne placez aucune clé secrète dans le JavaScript public.
-- Confirmer le nom de domaine avant d’ajouter l’URL canonique et celles des données structurées. Retirer le `noindex` des pages juridiques après validation si leur indexation est souhaitée.
+- Après confirmation du domaine, ajouter une URL canonique absolue par page et l’URL de l’entreprise aux données structurées. Créer un `sitemap.xml` avec les URL définitives des quatre pages publiques et le déclarer dans `robots.txt` avec une directive `Sitemap:` suivie de son URL absolue. Placer ces fichiers à la racine du domaine. Retirer le `noindex` des pages juridiques après validation si leur indexation est souhaitée.
