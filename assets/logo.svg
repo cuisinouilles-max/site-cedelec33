@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 245 54">
+  <rect x="1" y="3" width="48" height="48" rx="12" fill="#FBBF24"/>
+  <path d="M28 11 15 30h10l-2 14 14-21H27z" fill="#101D30"/>
+  <text x="61" y="36" font-family="system-ui, sans-serif" font-size="28" font-weight="750" fill="#fff">Ced'Elec<tspan fill="#FBBF24">33</tspan></text>
+</svg>
