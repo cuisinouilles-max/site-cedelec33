@@ -31,7 +31,8 @@
   <header class="header site-header">
     <div class="wrap header-inner">
       <a href="#accueil"><img class="logo" src="assets/logo.svg" width="178" height="39" alt="Ced'Elec33 — Accueil"></a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" hidden>Menu <svg class="action-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 6h12M4 10h12M4 14h12"/></svg></button>
+      <a class="button primary mobile-quote" href="#devis" aria-label="Demander un devis">Devis</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" hidden><span>Menu</span> <svg class="action-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 6h12M4 10h12M4 14h12"/></svg></button>
       <nav id="navigation" aria-label="Navigation principale">
         <a href="#accueil">Accueil</a><details class="services-menu">
           <summary>Nos prestations <svg class="action-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg></summary>
@@ -154,7 +155,7 @@
           <p>Précisez le type de site, les travaux envisagés et les contraintes dont vous avez connaissance.</p>
           <address><strong>Ced'Elec33</strong><br>63 bis rue Jean Bonnardel<br>33140 Villenave-d’Ornon</address>
         </div>
-        <form id="devis" autocomplete="on" aria-labelledby="form-title" aria-describedby="form-info">
+        <form id="devis" tabindex="-1" autocomplete="on" aria-labelledby="form-title" aria-describedby="form-info">
           <h3 id="form-title">Demander un devis</h3>
           <p id="form-info">Le formulaire permet de vérifier votre saisie. L’envoi des demandes n’est pas encore configuré. Tous les champs sont obligatoires.</p>
           <fieldset disabled>

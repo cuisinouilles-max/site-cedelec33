@@ -27,6 +27,7 @@ if (header && menu && navigation) {
   }
 
   menu.addEventListener('click', () => setMenu(navigation.hidden));
+  header.querySelector('.mobile-quote').addEventListener('click', () => setMenu(false));
   compact.addEventListener('change', syncLayout);
 
   navigation.addEventListener('click', (event) => {
